@@ -1,0 +1,247 @@
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // =====================================
+  // 1. NAVBAR SCROLL EFFECT
+  // =====================================
+
+  const navbar = document.getElementById("navbar");
+
+  function updateNavbar() {
+    if (!navbar) return;
+
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  }
+
+  window.addEventListener("scroll", updateNavbar);
+  updateNavbar();
+
+
+  // =====================================
+  // 2. MOBILE NAVIGATION
+  // =====================================
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
+  }
+
+
+  // =====================================
+  // 3. HERO IMAGE CAROUSEL
+  // =====================================
+
+  const slides = document.querySelectorAll(".hero-slide");
+
+  const counter = document.getElementById("slideCounter");
+
+  const nextButton = document.getElementById("nextSlide");
+
+  const prevButton = document.getElementById("prevSlide");
+
+  let currentSlide = 0;
+  let slideTimer;
+
+
+  function showSlide(index) {
+
+    if (slides.length === 0) return;
+
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+
+    if (counter) {
+
+      counter.textContent =
+        String(currentSlide + 1).padStart(2, "0") +
+        " / " +
+        String(slides.length).padStart(2, "0");
+
+    }
+
+  }
+
+
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+
+
+  function previousSlide() {
+    showSlide(currentSlide - 1);
+  }
+
+
+  function startCarousel() {
+
+    clearInterval(slideTimer);
+
+    if (slides.length > 1) {
+
+      slideTimer = setInterval(() => {
+        nextSlide();
+      }, 5500);
+
+    }
+
+  }
+
+
+  if (nextButton) {
+
+    nextButton.addEventListener("click", () => {
+
+      nextSlide();
+
+      startCarousel();
+
+    });
+
+  }
+
+
+  if (prevButton) {
+
+    prevButton.addEventListener("click", () => {
+
+      previousSlide();
+
+      startCarousel();
+
+    });
+
+  }
+
+
+  if (slides.length > 0) {
+    startCarousel();
+  }
+
+
+  // =====================================
+  // 4. SCROLL REVEAL ANIMATIONS
+  // =====================================
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+
+      (entries, observerInstance) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observerInstance.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+
+    );
+
+    revealElements.forEach(element => {
+      observer.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+  }
+
+
+  // =====================================
+  // 5. AUTOMATIC FOOTER YEAR
+  // =====================================
+
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+
+  // =====================================
+  // 6. SMOOTH SECTION NAVIGATION
+  // =====================================
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (target) {
+
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      }
+
+    });
+
+  });
+
+
+  console.log("LUNÉ website successfully initialized.");
+
+});
