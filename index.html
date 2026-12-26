@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5ef">
+<title>LUNÉ | Join Our World</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f8f5ef;
+  --white:#fffefa;
+  --gold:#b49a70;
+  --brown:#352c25;
+  --muted:#8b8177;
+  --line:#e8e0d5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:"DM Sans",sans-serif;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.page {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.visual {
+  position:relative;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(34,26,20,.12),rgba(34,26,20,.48)),
+    url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1500&q=90")
+    center/cover;
+  display:flex;
+  align-items:flex-end;
+  padding:9%;
+  color:white;
+}
+
+.visual-content {
+  max-width:480px;
+}
+
+.visual-label {
+  font-size:10px;
+  letter-spacing:5px;
+  color:#e7d2b2;
+  margin-bottom:20px;
+}
+
+.visual h1 {
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(55px,7vw,90px);
+  font-weight:400;
+  line-height:.95;
+  margin-bottom:20px;
+}
+
+.visual h1 em {
+  color:#e4c99f;
+}
+
+.visual p {
+  font-size:11px;
+  line-height:2;
+  color:rgba(255,255,255,.82);
+  max-width:350px;
+}
+
+.form-side {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:55px 9%;
+  background:var(--white);
+}
+
+.form-container {
+  width:100%;
+  max-width:410px;
+  animation:appear .8s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.brand {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.brand a {
+  font-family:"Cormorant Garamond",serif;
+  font-size:38px;
+  font-weight:600;
+  letter-spacing:8px;
+}
+
+.brand p {
+  font-size:9px;
+  letter-spacing:4px;
+  color:var(--gold);
+  margin-top:7px;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.heading h2 {
+  font-family:"Cormorant Garamond",serif;
+  font-size:45px;
+  font-weight:400;
+}
+
+.heading p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-top:8px;
+}
+
+.mode-switch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--line);
+  margin-bottom:27px;
+}
+
+.mode-switch button {
+  background:none;
+  border:0;
+  padding:14px;
+  cursor:pointer;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+  border-bottom:2px solid transparent;
+}
+
+.mode-switch button.active {
+  color:var(--brown);
+  border-bottom-color:var(--gold);
+}
+
+.form-group {
+  margin-bottom:17px;
+}
+
+.form-group label {
+  display:block;
+  font-size:9px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+.form-group input {
+  width:100%;
+  padding:15px 14px;
+  border:1px solid var(--line);
+  background:#fffefa;
+  outline:none;
+  font-family:inherit;
+  font-size:12px;
+  color:var(--brown);
+  transition:.3s;
+  border-radius:0;
+}
+
+.form-group input:focus {
+  border-color:var(--gold);
+}
+
+.password-wrap {
+  position:relative;
+}
+
+.password-wrap input {
+  padding-right:65px;
+}
+
+.toggle-password {
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:0;
+  cursor:pointer;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.submit-button {
+  width:100%;
+  padding:17px;
+  background:var(--brown);
+  border:1px solid var(--brown);
+  color:white;
+  cursor:pointer;
+  font-size:10px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-top:8px;
+  transition:.3s;
+}
+
+.submit-button:hover {
+  background:var(--gold);
+  border-color:var(--gold);
+}
+
+.submit-button:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.separator {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  margin:24px 0;
+}
+
+.separator::before,
+.separator::after {
+  content:"";
+  height:1px;
+  background:var(--line);
+  flex:1;
+}
+
+.google-button {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:15px;
+  background:white;
+  border:1px solid var(--line);
+  color:var(--brown);
+  cursor:pointer;
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.google-button:hover {
+  border-color:var(--gold);
+  background:var(--cream);
+}
+
+.google-button img {
+  width:17px;
+  height:17px;
+}
+
+.message {
+  font-size:11px;
+  line-height:1.7;
+  text-align:center;
+  margin-top:17px;
+  min-height:18px;
+  color:#a04b42;
+}
+
+.message.success {
+  color:#527653;
+}
+
+.back-link {
+  display:block;
+  text-align:center;
+  margin-top:28px;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.back-link:hover {
+  color:var(--gold);
+}
+
+.terms {
+  text-align:center;
+  font-size:9px;
+  line-height:1.8;
+  color:var(--muted);
+  margin-top:23px;
+}
+
+[hidden] {
+  display:none !important;
+}
+
+@media(max-width:850px) {
+  .page {
+    grid-template-columns:1fr;
+  }
+
+  .visual {
+    min-height:320px;
+    padding:45px 8%;
+  }
+
+  .visual h1 {
+    font-size:55px;
+  }
+
+  .form-side {
+    min-height:auto;
+    padding:65px 8%;
+  }
+}
+
+@media(max-width:480px) {
+  .visual {
+    min-height:260px;
+  }
+
+  .visual h1 {
+    font-size:48px;
+  }
+
+  .form-side {
+    padding:50px 7%;
+  }
+
+  .heading h2 {
+    font-size:39px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <section class="visual">
+    <div class="visual-content">
+      <div class="visual-label">THE ART OF TIMELESS BEAUTY</div>
+      <h1>Jewelry with<br><em>meaning.</em></h1>
+      <p>
+        Every piece tells a story. Discover the world of LUNÉ
+        and celebrate the beauty of your own.
+      </p>
+    </div>
+  </section>
+
+  <section class="form-side">
+    <div class="form-container">
+
+      <div class="brand">
+        <a href="index.html">LUNÉ</a>
+        <p>TIMELESS BEAUTY</p>
+      </div>
+
+      <div class="heading">
+        <h2 id="formTitle">Join Our World</h2>
+        <p id="formSubtitle">
+          Create your account and discover the LUNÉ experience.
+        </p>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" id="signupTab" class="active">
+          SIGN UP
+        </button>
+        <button type="button" id="signinTab">
+          SIGN IN
+        </button>
+      </div>
+
+      <form id="authForm">
+
+        <div class="form-group" id="nameGroup">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+            <button class="toggle-password" type="button"
+              data-target="password">SHOW</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="confirmGroup">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+            >
+            <button class="toggle-password" type="button"
+              data-target="confirmPassword">SHOW</button>
+          </div>
+        </div>
+
+        <button class="submit-button" type="submit" id="submitButton">
+          CREATE ACCOUNT
+        </button>
+
+      </form>
+
+      <div class="separator">OR CONTINUE WITH</div>
+
+      <button class="google-button" type="button" id="googleButton">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt=""
+        >
+        Continue with Google
+      </button>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+      <p class="terms">
+        By continuing, you agree to our Terms of Service
+        and Privacy Policy.
+      </p>
+
+      <a href="index.html" class="back-link">
+        ← BACK TO LUNÉ
+      </a>
+
+    </div>
+  </section>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+  onAuthStateChanged
+} from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCzR0fDhUv61qVaStZgj40qifuAyfTILLY",
+  authDomain: "amilasan-5484c.firebaseapp.com",
+  projectId: "amilasan-5484c",
+  storageBucket: "amilasan-5484c.firebasestorage.app",
+  messagingSenderId: "504388619855",
+  appId: "1:504388619855:web:de00aea20bd992e0c8e43a",
+  measurementId: "G-3DBJS4M2FH"
+};
+
+
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
+
+
+/* ELEMENTS */
+
+const authForm = document.getElementById("authForm");
+const signupTab = document.getElementById("signupTab");
+const signinTab = document.getElementById("signinTab");
+const nameGroup = document.getElementById("nameGroup");
+const confirmGroup = document.getElementById("confirmGroup");
+
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+
+const submitButton = document.getElementById("submitButton");
+const googleButton = document.getElementById("googleButton");
+const message = document.getElementById("message");
+
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+
+
+/* AUTH MODE */
+
+let currentMode = "signup";
+let redirecting = false;
+
+function setMessage(text, success = false) {
+  message.textContent = text;
+  message.className = success ? "message success" : "message";
+}
+
+function setLoading(loading, text) {
+  submitButton.disabled = loading;
+  googleButton.disabled = loading;
+  submitButton.textContent = text;
+}
+
+function setMode(mode) {
+  currentMode = mode;
+
+  const isSignup = mode === "signup";
+
+  signupTab.classList.toggle("active", isSignup);
+  signinTab.classList.toggle("active", !isSignup);
+
+  nameGroup.hidden = !isSignup;
+  confirmGroup.hidden = !isSignup;
+
+  fullName.required = isSignup;
+  confirmPassword.required = isSignup;
+
+  password.autocomplete = isSignup
+    ? "new-password"
+    : "current-password";
+
+  formTitle.textContent = isSignup
+    ? "Join Our World"
+    : "Welcome Back";
+
+  formSubtitle.textContent = isSignup
+    ? "Create your account and discover the LUNÉ experience."
+    : "Sign in to continue your LUNÉ experience.";
+
+  submitButton.textContent = isSignup
+    ? "CREATE ACCOUNT"
+    : "SIGN IN";
+
+  setMessage("");
+}
+
+signupTab.addEventListener("click", () => setMode("signup"));
+signinTab.addEventListener("click", () => setMode("signin"));
+
+
+/* SHOW / HIDE PASSWORD */
+
+document.querySelectorAll(".toggle-password").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.target);
+
+    const visible = target.type === "text";
+
+    target.type = visible ? "password" : "text";
+    button.textContent = visible ? "SHOW" : "HIDE";
+  });
+});
+
+
+/* FIREBASE ERROR MESSAGES */
+
+function friendlyError(error) {
+  switch (error.code) {
+    case "auth/email-already-in-use":
+      return "This email already has an account. Please sign in.";
+
+    case "auth/invalid-email":
+      return "Please enter a valid email address.";
+
+    case "auth/weak-password":
+      return "Please choose a stronger password.";
+
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Incorrect email or password.";
+
+    case "auth/popup-closed-by-user":
+      return "Google sign-in was cancelled.";
+
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google sign-in window.";
+
+    case "auth/unauthorized-domain":
+      return "This website domain is not authorized in Firebase.";
+
+    case "auth/network-request-failed":
+      return "Network error. Please check your internet connection.";
+
+    case "auth/operation-not-allowed":
+      return "This sign-in method is not enabled in Firebase.";
+
+    case "auth/too-many-requests":
+      return "Too many attempts. Please try again later.";
+
+    default:
+      return error.message || "Something went wrong. Please try again.";
+  }
+}
+
+
+/* REDIRECT AFTER SUCCESS */
+
+function redirectToHome() {
+  if (redirecting) return;
+
+  redirecting = true;
+  setMessage("Success! Redirecting to LUNÉ...", true);
+
+  setTimeout(() => {
+    window.location.replace("index.html");
+  }, 700);
+}
+
+
+/* EMAIL SIGNUP AND SIGNIN */
+
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (redirecting) return;
+
+  const userEmail = email.value.trim();
+  const userPassword = password.value;
+
+  try {
+    setLoading(true, "PLEASE WAIT...");
+    setMessage("");
+
+    if (currentMode === "signup") {
+
+      const name = fullName.value.trim();
+      const confirm = confirmPassword.value;
+
+      if (!name) {
+        throw new Error("Please enter your full name.");
+      }
+
+      if (userPassword.length < 6) {
+        throw new Error("Password must be at least 6 characters.");
+      }
+
+      if (userPassword !== confirm) {
+        throw new Error("Your passwords do not match.");
+      }
+
+      const credential = await createUserWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
+
+      await updateProfile(credential.user, {
+        displayName: name
+      });
+
+      redirectToHome();
+
+    } else {
+
+      await signInWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
+
+      redirectToHome();
+    }
+
+  } catch (error) {
+    setMessage(friendlyError(error));
+    setLoading(false,
+      currentMode === "signup" ? "CREATE ACCOUNT" : "SIGN IN"
+    );
+  }
+});
+
+
+/* GOOGLE SIGN-IN / SIGN-UP */
+
+googleButton.addEventListener("click", async () => {
+
+  if (redirecting) return;
+
+  try {
+    setLoading(true, "PLEASE WAIT...");
+    setMessage("");
+
+    await signInWithPopup(auth, googleProvider);
+
+    redirectToHome();
+
+  } catch (error) {
+    setMessage(friendlyError(error));
+    setLoading(false,
+      currentMode === "signup" ? "CREATE ACCOUNT" : "SIGN IN"
+    );
+  }
+
+});
+
+
+/* EXISTING AUTHENTICATED SESSION */
+
+onAuthStateChanged(auth, user => {
+  if (user && !redirecting) {
+    redirectToHome();
+  }
+});
+
+</script>
+
+</body>
+</html>
