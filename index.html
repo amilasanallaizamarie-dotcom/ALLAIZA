@@ -238,7 +238,8 @@ a {
   border-color:var(--gold);
 }
 
-.submit-button:disabled {
+.submit-button:disabled,
+.google-button:disabled {
   opacity:.6;
   cursor:wait;
 }
@@ -294,6 +295,7 @@ a {
   margin-top:17px;
   min-height:18px;
   color:#a04b42;
+  overflow-wrap:anywhere;
 }
 
 .message.success {
@@ -385,7 +387,7 @@ a {
     <div class="form-container">
 
       <div class="brand">
-        <a href="index.html">LUNÉ</a>
+        <a href="https://sites.google.com/view/allaizamariedamilasan/home">LUNÉ</a>
         <p>TIMELESS BEAUTY</p>
       </div>
 
@@ -397,48 +399,33 @@ a {
       </div>
 
       <div class="mode-switch">
-        <button type="button" id="signupTab" class="active">
-          SIGN UP
-        </button>
-        <button type="button" id="signinTab">
-          SIGN IN
-        </button>
+        <button type="button" id="signupTab" class="active">SIGN UP</button>
+        <button type="button" id="signinTab">SIGN IN</button>
       </div>
 
       <form id="authForm">
 
         <div class="form-group" id="nameGroup">
           <label for="fullName">Full Name</label>
-          <input
-            type="text"
-            id="fullName"
+          <input type="text" id="fullName"
             placeholder="Enter your full name"
-            autocomplete="name"
-          >
+            autocomplete="name">
         </div>
 
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
+          <input type="email" id="email"
             placeholder="Enter your email"
-            autocomplete="email"
-            required
-          >
+            autocomplete="email" required>
         </div>
 
         <div class="form-group">
           <label for="password">Password</label>
           <div class="password-wrap">
-            <input
-              type="password"
-              id="password"
+            <input type="password" id="password"
               placeholder="Enter your password"
               autocomplete="new-password"
-              minlength="6"
-              required
-            >
+              minlength="6" required>
             <button class="toggle-password" type="button"
               data-target="password">SHOW</button>
           </div>
@@ -447,12 +434,9 @@ a {
         <div class="form-group" id="confirmGroup">
           <label for="confirmPassword">Confirm Password</label>
           <div class="password-wrap">
-            <input
-              type="password"
-              id="confirmPassword"
+            <input type="password" id="confirmPassword"
               placeholder="Confirm your password"
-              autocomplete="new-password"
-            >
+              autocomplete="new-password">
             <button class="toggle-password" type="button"
               data-target="confirmPassword">SHOW</button>
           </div>
@@ -467,10 +451,7 @@ a {
       <div class="separator">OR CONTINUE WITH</div>
 
       <button class="google-button" type="button" id="googleButton">
-        <img
-          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-          alt=""
-        >
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
         Continue with Google
       </button>
 
@@ -481,7 +462,8 @@ a {
         and Privacy Policy.
       </p>
 
-      <a href="index.html" class="back-link">
+      <a href="https://sites.google.com/view/allaizamariedamilasan/home"
+         class="back-link">
         ← BACK TO LUNÉ
       </a>
 
@@ -493,7 +475,7 @@ a {
 <script type="module">
 
 import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
@@ -501,13 +483,12 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
-  updateProfile,
-  onAuthStateChanged
+  updateProfile
 } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
-/* FIREBASE CONFIGURATION */
+/* CONFIGURATION */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCzR0fDhUv61qVaStZgj40qifuAyfTILLY",
@@ -520,7 +501,7 @@ const firebaseConfig = {
 };
 
 
-/* INITIALIZE FIREBASE */
+/* APP INITIALIZATION */
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -529,6 +510,12 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
+
+
+/* REDIRECT DESTINATION */
+
+const LANDING_PAGE =
+"https://sites.google.com/view/allaizamariedamilasan/home";
 
 
 /* ELEMENTS */
@@ -551,22 +538,47 @@ const message = document.getElementById("message");
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
 
-
-/* AUTH MODE */
-
 let currentMode = "signup";
 let redirecting = false;
+
+
+/* MESSAGE */
 
 function setMessage(text, success = false) {
   message.textContent = text;
   message.className = success ? "message success" : "message";
 }
 
-function setLoading(loading, text) {
+
+/* BUTTON LOADING */
+
+function setLoading(loading) {
   submitButton.disabled = loading;
   googleButton.disabled = loading;
-  submitButton.textContent = text;
+
+  if (loading) {
+    submitButton.textContent = "PLEASE WAIT...";
+  } else {
+    submitButton.textContent =
+      currentMode === "signup" ? "CREATE ACCOUNT" : "SIGN IN";
+  }
 }
+
+
+/* REDIRECT */
+
+function redirectToHome() {
+  if (redirecting) return;
+
+  redirecting = true;
+  setMessage("Success! Redirecting to LUNÉ...", true);
+  setLoading(true);
+
+  window.location.replace(LANDING_PAGE);
+}
+
+
+/* MODE SWITCH */
 
 function setMode(mode) {
   currentMode = mode;
@@ -594,23 +606,19 @@ function setMode(mode) {
     ? "Create your account and discover the LUNÉ experience."
     : "Sign in to continue your LUNÉ experience.";
 
-  submitButton.textContent = isSignup
-    ? "CREATE ACCOUNT"
-    : "SIGN IN";
-
   setMessage("");
+  setLoading(false);
 }
 
 signupTab.addEventListener("click", () => setMode("signup"));
 signinTab.addEventListener("click", () => setMode("signin"));
 
 
-/* SHOW / HIDE PASSWORD */
+/* PASSWORD VISIBILITY */
 
 document.querySelectorAll(".toggle-password").forEach(button => {
   button.addEventListener("click", () => {
     const target = document.getElementById(button.dataset.target);
-
     const visible = target.type === "text";
 
     target.type = visible ? "password" : "text";
@@ -619,63 +627,53 @@ document.querySelectorAll(".toggle-password").forEach(button => {
 });
 
 
-/* FIREBASE ERROR MESSAGES */
+/* ERROR HANDLING */
 
 function friendlyError(error) {
-  switch (error.code) {
-    case "auth/email-already-in-use":
-      return "This email already has an account. Please sign in.";
+  const errors = {
+    "auth/email-already-in-use":
+      "This email already has an account. Please sign in.",
 
-    case "auth/invalid-email":
-      return "Please enter a valid email address.";
+    "auth/invalid-email":
+      "Please enter a valid email address.",
 
-    case "auth/weak-password":
-      return "Please choose a stronger password.";
+    "auth/weak-password":
+      "Your password must contain at least 6 characters.",
 
-    case "auth/user-not-found":
-    case "auth/wrong-password":
-    case "auth/invalid-credential":
-      return "Incorrect email or password.";
+    "auth/user-not-found":
+      "No account found. Please check your email.",
 
-    case "auth/popup-closed-by-user":
-      return "Google sign-in was cancelled.";
+    "auth/wrong-password":
+      "Incorrect email or password.",
 
-    case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in window.";
+    "auth/invalid-credential":
+      "Incorrect email or password.",
 
-    case "auth/unauthorized-domain":
-      return "This website domain is not authorized in Firebase.";
+    "auth/popup-closed-by-user":
+      "Google sign-in was cancelled.",
 
-    case "auth/network-request-failed":
-      return "Network error. Please check your internet connection.";
+    "auth/popup-blocked":
+      "Your browser blocked the Google sign-in window.",
 
-    case "auth/operation-not-allowed":
-      return "This sign-in method is not enabled in Firebase.";
+    "auth/unauthorized-domain":
+      "Add your Vercel domain to Firebase Authorized Domains.",
 
-    case "auth/too-many-requests":
-      return "Too many attempts. Please try again later.";
+    "auth/operation-not-allowed":
+      "Enable this sign-in method in Firebase Authentication.",
 
-    default:
-      return error.message || "Something went wrong. Please try again.";
-  }
+    "auth/network-request-failed":
+      "Network error. Please check your connection.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later."
+  };
+
+  return errors[error.code] || error.message ||
+    "Something went wrong. Please try again.";
 }
 
 
-/* REDIRECT AFTER SUCCESS */
-
-function redirectToHome() {
-  if (redirecting) return;
-
-  redirecting = true;
-  setMessage("Success! Redirecting to LUNÉ...", true);
-
-  setTimeout(() => {
-    window.location.replace("index.html");
-  }, 700);
-}
-
-
-/* EMAIL SIGNUP AND SIGNIN */
+/* EMAIL AUTHENTICATION */
 
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -686,13 +684,12 @@ authForm.addEventListener("submit", async event => {
   const userPassword = password.value;
 
   try {
-    setLoading(true, "PLEASE WAIT...");
+    setLoading(true);
     setMessage("");
 
     if (currentMode === "signup") {
 
       const name = fullName.value.trim();
-      const confirm = confirmPassword.value;
 
       if (!name) {
         throw new Error("Please enter your full name.");
@@ -702,17 +699,17 @@ authForm.addEventListener("submit", async event => {
         throw new Error("Password must be at least 6 characters.");
       }
 
-      if (userPassword !== confirm) {
+      if (userPassword !== confirmPassword.value) {
         throw new Error("Your passwords do not match.");
       }
 
-      const credential = await createUserWithEmailAndPassword(
+      const result = await createUserWithEmailAndPassword(
         auth,
         userEmail,
         userPassword
       );
 
-      await updateProfile(credential.user, {
+      await updateProfile(result.user, {
         displayName: name
       });
 
@@ -731,21 +728,19 @@ authForm.addEventListener("submit", async event => {
 
   } catch (error) {
     setMessage(friendlyError(error));
-    setLoading(false,
-      currentMode === "signup" ? "CREATE ACCOUNT" : "SIGN IN"
-    );
+    setLoading(false);
   }
 });
 
 
-/* GOOGLE SIGN-IN / SIGN-UP */
+/* GOOGLE AUTHENTICATION */
 
 googleButton.addEventListener("click", async () => {
 
   if (redirecting) return;
 
   try {
-    setLoading(true, "PLEASE WAIT...");
+    setLoading(true);
     setMessage("");
 
     await signInWithPopup(auth, googleProvider);
@@ -754,20 +749,9 @@ googleButton.addEventListener("click", async () => {
 
   } catch (error) {
     setMessage(friendlyError(error));
-    setLoading(false,
-      currentMode === "signup" ? "CREATE ACCOUNT" : "SIGN IN"
-    );
+    setLoading(false);
   }
 
-});
-
-
-/* EXISTING AUTHENTICATED SESSION */
-
-onAuthStateChanged(auth, user => {
-  if (user && !redirecting) {
-    redirectToHome();
-  }
 });
 
 </script>
